@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Empresa XYZ - Soluções Empresariais</title>
+<style>
+  /* Reset básico */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #004080;
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #ffae00;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  section {
+    margin-bottom: 60px;
+  }
+  h1, h2 {
+    margin-bottom: 15px;
+    color: #004080;
+  }
+  p {
+    margin-bottom: 15px;
+  }
+  /* Sobre */
+  #about {
+    background: #e3f2fd;
+    padding: 30px;
+    border-radius: 8px;
+  }
+  /* Serviços */
+  #services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .service-card {
+    flex: 1 1 250px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-5px);
+  }
+  .service-card h3 {
+    margin-bottom: 10px;
+    color: #0073e6;
+  }
+  /* Depoimentos */
+  #testimonials {
+    background: #004080;
+    color: white;
+    padding: 40px 30px;
+    border-radius: 8px;
+    position: relative;
+  }
+  #testimonials blockquote {
+    font-style: italic;
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    position: relative;
+  }
+  #testimonials blockquote::before {
+    content: "“";
+    font-size: 3rem;
+    position: absolute;
+    left: -25px;
+    top: -10px;
+    color: #ffae00;
+  }
+  #testimonials cite {
+    display: block;
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .testimonial-controls {
+    text-align: center;
+  }
+  .testimonial-controls button {
+    background: #ffae00;
+    border: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #004080;
+    transition: background 0.3s ease;
+  }
+  .testimonial-controls button:hover {
+    background: #ffc148;
+  }
+  /* Vídeo */
+  #video-section iframe {
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+  }
+  /* Preços */
+  #pricing {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .price-card {
+    background: white;
+    flex: 1 1 250px;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .price-card h3 {
+    color: #0073e6;
+    margin-bottom: 10px;
+  }
+  .price-card .price {
+    font-size: 2rem;
+    margin: 15px 0;
+    font-weight: bold;
+    color: #ff6f00;
+  }
+  .price-card ul {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+  .price-card ul li {
+    margin-bottom: 10px;
+  }
+  .price-card button {
+    background: #004080;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .price-card button:hover {
+    background: #002a55;
+  }
+  /* Contato */
+  #contact form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  #contact label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  #contact input, #contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    resize: vertical;
+  }
+  #contact button {
+    background: #004080;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+  #contact button:hover {
+    background: #002a55;
+  }
+  /* Responsivo */
+  @media (max-width: 768px) {
+    #services, #pricing {
+      flex-direction: column;
+    }
+    nav {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Empresa XYZ</div>
+  <nav>
+    <a href="#about">Sobre</a>
+    <a href="#services">Serviços</a>
+    <a href="#testimonials">Depoimentos</a>
+    <a href="#video-section">Vídeo</a>
+    <a href="#pricing">Preços</a>
+    <a href="#contact">Contato</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <section id="about">
+    <h1>Sobre Nós</h1>
+    <p>A Empresa XYZ é líder em soluções empresariais inovadoras, com foco em tecnologia e atendimento personalizado para ajudar seu negócio a crescer.</p>
+  </section>
+
+  <section id="services">
+    <h2>Nossos Serviços</h2>
+    <div class="service-card">
+      <h3>Consultoria Estratégica</h3>
+      <p>Planejamento e análise para posicionar sua empresa no mercado com vantagem competitiva.</p>
+    </div>
+    <div class="service-card">
+      <h3>Desenvolvimento de Software</h3>
+      <p>Criação de sistemas sob medida para otimizar processos e aumentar a produtividade.</p>
+    </div>
+    <div class="service-card">
+      <h3>Marketing Digital</h3>
+      <p>Campanhas e estratégias para ampliar sua presença online e captar mais clientes.</p>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>O que dizem nossos clientes</h2>
+    <blockquote id="testimonial-text">"A Empresa XYZ transformou nossa forma de trabalhar. Altamente recomendada!"</blockquote>
+    <cite id="testimonial-author">- João Silva, CEO da ABC Ltda.</cite>
+    <div class="testimonial-controls">
+      <button onclick="changeTestimonial(-1)">Anterior</button>
+      <button onclick="changeTestimonial(1)">Próximo</button>
+    </div>
+  </section>
+
+  <section id="video-section">
+    <h2>Conheça nosso trabalho</h2>
+    <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" frameborder="0" allowfullscreen></iframe>
+  </section>
+
+  <section id="pricing">
+    <h2>Planos e Preços</h2>
+    <div class="price-card">
+      <h3>Básico</h3>
+      <div class="price">R$ 99/mês</div>
+      <ul>
+        <li>Consultoria inicial</li>
+        <li>Suporte por email</li>
+        <li>Relatórios mensais</li>
+      </ul>
+      <button>Assinar</button>
+    </div>
+    <div class="price-card">
+      <h3>Pro</h3>
+      <div class="price">R$ 299/mês</div>
+      <ul>
+        <li>Consultoria estratégica</li>
+        <li>Suporte dedicado 24/7</li>
+        <li>Relatórios semanais</li>
+        <li>Workshops mensais</li>
+      </ul>
+      <button>Assinar</button>
+    </div>
+    <div class="price-card">
+      <h3>Premium</h3>
+      <div class="price">R$ 599/mês</div>
+      <ul>
+        <li>Consultoria personalizada</li>
+        <li>Suporte exclusivo</li>
+        <li>Workshops semanais</li>
+        <li>Treinamentos na empresa</li>
+      </ul>
+      <button>Assinar</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Fale Conosco</h2>
+    <form id="contact-form" novalidate>
+      <label for="name">Nome</label>
+      <input type="text" id="name" name="name" required />
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+      
+      <label for="message">Mensagem</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+</div>
+
+<script>
+  // Depoimentos
+  const testimonials = [
+    {
+      text: "A Empresa XYZ transformou nossa forma de trabalhar. Altamente recomendada!",
+      author: "João Silva, CEO da ABC Ltda."
+    },
+    {
+      text: "Profissionais comprometidos e resultados acima das expectativas.",
+      author: "Maria Oliveira, Diretora da TechSolutions"
+    },
+    {
+      text: "Suporte excepcional e soluções inovadoras para nosso negócio.",
+      author: "Carlos Pereira, Empreendedor"
+    }
+  ];
+  let currentTestimonial = 0;
+
+  function changeTestimonial(direction) {
+    currentTestimonial += direction;
+    if (currentTestimonial < 0) currentTestimonial = testimonials.length - 1;
+    if (currentTestimonial >= testimonials.length) currentTestimonial = 0;
+
+    document.getElementById('testimonial-text').textContent = '"' + testimonials[currentTestimonial].text + '"';
+    document.getElementById('testimonial-author').textContent = '- ' + testimonials[currentTestimonial].author;
+  }
+
+  // Formulário simples
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !message) {
+      alert('Por favor, preencha todos os campos.');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      alert('Por favor, insira um email válido.');
+      return;
+    }
+
+    alert('Mensagem enviada com sucesso! Obrigado, ' + name + '.');
+    form.reset();
+  });
+
+  function validateEmail(email) {
+    // Regex simples para validar email
+    const re = /\S+@\S+\.\S+/;
+    return re.test(email);
+  }
+</script>
+
+</body>
+</html>
